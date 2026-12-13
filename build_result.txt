@@ -1,0 +1,3 @@
+Сборка успешна. Размер: 13 МБ, время: 00:02:29
+Файлы для iPhone готовы (index.html, manifest, иконки). Всего 13 МБ.
+Папка: C:\Users\kimpo\keyword\Builds\Web

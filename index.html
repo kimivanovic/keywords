@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-status-bar-style' content='default'>
+<meta name='apple-mobile-web-app-title' content='Кейворды'>
+<meta name='theme-color' content='#f7f4ef'>
+<link rel='apple-touch-icon' href='apple-touch-icon.png'>
+<link rel='icon' type='image/png' href='icon-192.png'>
+<link rel='manifest' href='manifest.webmanifest'>
+<title>Кейворды</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #f7f4ef; overflow: hidden;
+    touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  /* Игра рисуется в безопасной зоне: ниже строки состояния iPhone и выше индикатора «Домой» */
+  #unity-canvas { position: fixed; display: block; background: #f7f4ef;
+    left: env(safe-area-inset-left, 0px); top: env(safe-area-inset-top, 0px);
+    width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  #loading { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end; background: #f7f4ef url('splash.jpg') center / cover no-repeat; }
+  #bar { width: 60%; max-width: 320px; height: 10px; background: rgba(45,36,43,0.15); border-radius: 5px; overflow: hidden; margin-bottom: 14vh; }
+  #fill { height: 100%; width: 0; background: #22c55e; }
+</style>
+</head>
+<body>
+<canvas id='unity-canvas' tabindex='-1'></canvas>
+<div id='loading'><div id='bar'><div id='fill'></div></div></div>
+<script src='Build/Web.loader.js'></script>
+<script>
+  var canvas = document.getElementById('unity-canvas');
+  var fill = document.getElementById('fill');
+  var loading = document.getElementById('loading');
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  createUnityInstance(canvas, {
+    dataUrl: 'Build/Web.data.unityweb',
+    frameworkUrl: 'Build/Web.framework.js.unityweb',
+    codeUrl: 'Build/Web.wasm.unityweb',
+    streamingAssetsUrl: 'StreamingAssets',
+    companyName: 'DefaultCompany',
+    productName: 'Keywords',
+    productVersion: '1.0',
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+  }, function (progress) {
+    fill.style.width = (progress * 100) + '%';
+  }).then(function () {
+    loading.style.display = 'none';
+  }).catch(function (err) {
+    loading.style.background = '#f7f4ef'; loading.style.justifyContent = 'center'; loading.textContent = 'Ошибка: ' + err;
+  });
+</script>
+</body>
+</html>
